@@ -1,4 +1,4 @@
-"""Formulae was adapted from the following paper:
+"""Formulae were adapted from the following paper:
 Cavcar, M. (n.d.). The International Standard Atmosphere.
 Available at:
 http://fisicaatmo.at.fcen.uba.ar/practicas/ISAweb.pdf"""
