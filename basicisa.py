@@ -10,11 +10,11 @@ def classify_height(height: np.float32) -> str:
     raise ValueError("Height cannot be negative.")
 
   if height >= 11000:
-    return "T"
-  return "S"
+    return "S"
+  return "T"
 
 def calculate_temperature(height: np.float32) -> np.float32:
-  if classify_height(height) == "T": return 216.65
+  if classify_height(height) == "ST": return 216.65
   return 288.15 - 0.0065 * height
 
 def calculate_pressure(height: np.float32) -> np.float32:
@@ -24,9 +24,9 @@ def calculate_pressure(height: np.float32) -> np.float32:
   T0 = 288.15 # In K
   h11 = 11000 # In m
 
-  if classify_height(height) == "S":
-    return p0 * (1 - 0.0065 * (height/T0))**5.2561
   if classify_height(height) == "T":
+    return p0 * (1 - 0.0065 * (height/T0))**5.2561
+  if classify_height(height) == "S":
     return p11 * np.exp(-9.80665*(height - h11) / (287.05 * T11))
 
 def calculate_density(height: np.float32) -> np.float32:
